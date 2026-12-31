@@ -1,4 +1,6 @@
-# Duavia partner examples
+# Duavia partner REST API examples with Docker Compose
+
+Fetch a partner’s OpenAPI contract, read paginated records and submit an update with preconditions. These Docker Compose examples also show how to track the result of a change and check access to a restricted object.
 
 Run these commands from the repository root with Docker Compose v2 and PowerShell 7. The container calls an existing [Duavia](https://duavia.eu/en/) installation over HTTPS. Use a valid partner bearer credential and a network address allowed by that connection. Docker must trust the API certificate.
 

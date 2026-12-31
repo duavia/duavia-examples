@@ -1,0 +1,27 @@
+name: Partner API contract
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify authentication and partner OpenAPI contract
+        env:
+          DUAVIA_API_URL: ${{ secrets.DUAVIA_API_URL }}
+          DUAVIA_TOKEN: ${{ secrets.DUAVIA_TOKEN }}
+        run: |
+          if docker compose run --rm -T partner contract > /dev/null 2>&1; then
+            echo 'Authentication and partner contract verified.'
+          else
+            echo '::error::Partner contract verification failed.'
+            exit 1
+          fi

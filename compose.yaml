@@ -1,0 +1,23 @@
+services:
+  partner:
+    image: python:3.13-slim
+    entrypoint: ["python", "-Bu", "/app/examples.py"]
+    command: ["contract"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./src:/app:ro
+    environment:
+      - DUAVIA_API_URL
+      - DUAVIA_OBJECT
+      - DUAVIA_IDEMPOTENCY_KEY
+      - DUAVIA_REQUEST_ID
+    secrets:
+      - token
+    logging:
+      driver: none
+
+secrets:
+  token:
+    environment: DUAVIA_TOKEN

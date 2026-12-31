@@ -3,7 +3,6 @@ services:
     image: python:3.13-slim
     entrypoint: ["python", "-Bu", "/app/examples.py"]
     command: ["contract"]
-    read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     volumes:
@@ -14,7 +13,8 @@ services:
       - DUAVIA_IDEMPOTENCY_KEY
       - DUAVIA_REQUEST_ID
     secrets:
-      - token
+      - source: token
+        target: /duavia_token
     logging:
       driver: none
 

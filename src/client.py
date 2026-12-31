@@ -23,7 +23,7 @@ class Partner:
                 and target.path.rstrip("/") == "/api" and not target.query and not target.fragment,
                 "Set DUAVIA_API_URL to the HTTPS base URL ending in /api.")
         self.host, self.port = target.hostname, target.port
-        self.token = Path("/run/secrets/token").read_text(encoding="utf-8").strip()
+        self.token = Path("/duavia_token").read_text(encoding="utf-8").strip()
         require(self.token and self.token.isascii() and self.token.isprintable(), "Invalid DUAVIA_TOKEN.")
 
     def request(self, method, path, *, payload=None, key=None, anonymous=False):
